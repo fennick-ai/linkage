@@ -47,7 +47,7 @@ function panel(){const p=$('panel');let h='';
     h+='<h3>Match</h3><div class="meter"><i style="width:'+pc+'%"></i></div>';
     h+='<div class="stat"><span>Pen on target (±'+lv.eps+')</span><b class="'+(c>=.99?'good':c>.8?'warn':'')+'">'+pc+'%</b></div>';
     h+='<div class="stat"><span>Stars</span><b style="color:#f7c948">'+'★'.repeat(ev.stars)+'<span style="opacity:.3">'+'★'.repeat(3-ev.stars)+'</span></b></div>';
-    if(b&&lv.floor!=null)h+='<div class="stat"><span>Foot below floor</span><b class="'+(b.s3.below>lv.eps*1.5?'bad':'good')+'">'+(b.s3.below>0?b.s3.below.toFixed(2):'never')+'</b></div>';
+    if(b&&lv.floor!=null)h+='<div class="stat"><span>Pen below table</span><b class="'+(b.s3.below>lv.eps*1.5?'bad':'good')+'">'+(b.s3.below>0?b.s3.below.toFixed(2):'never')+'</b></div>';
     h+='<div class="stat"><span>Rms deviation on run</span><b>'+(b&&b.s3.run?b.s3.dev.toFixed(3):'—')+'</b></div>';
     h+='<div class="dim">★ ≥85% at ±'+(lv.eps*2.5).toFixed(2)+' · ★★ ≥97% at ±'+(lv.eps*1.5).toFixed(2)+' · ★★★ ≥99% at ±'+lv.eps+(lv.par?' and ≤ '+lv.par+' bars':'')+'</div>'}
   h+='<h3>Parts</h3>';
@@ -118,7 +118,7 @@ function draw(t){
   ctx.lineWidth=1;const g=1;const x0=Math.floor(wx(0)),x1=Math.ceil(wx(W)),y1=Math.floor(wy(H)),y0=Math.ceil(wy(0));
   for(let x=x0;x<=x1;x++){ctx.strokeStyle=x%5===0?'#1c2c4b':'#121e35';ctx.beginPath();ctx.moveTo(sx(x),0);ctx.lineTo(sx(x),H);ctx.stroke()}
   for(let y=y1;y<=y0;y++){ctx.strokeStyle=y%5===0?'#1c2c4b':'#121e35';ctx.beginPath();ctx.moveTo(0,sy(y));ctx.lineTo(W,sy(y));ctx.stroke()}
-  if(lv.floor!=null){ctx.strokeStyle='#8a6a3a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,sy(lv.floor));ctx.lineTo(W,sy(lv.floor));ctx.stroke();ctx.fillStyle='#2a2216';ctx.fillRect(0,sy(lv.floor)+1,W,H)}
+  if(lv.floor!=null){ctx.strokeStyle='#8a6a3a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,sy(lv.floor));ctx.lineTo(W,sy(lv.floor));ctx.stroke();ctx.fillStyle='#2a2216';ctx.fillRect(0,sy(lv.floor)+1,W,9);ctx.strokeStyle='#4b3b22';ctx.lineWidth=1;for(let x=0;x<W;x+=14){ctx.beginPath();ctx.moveTo(x,sy(lv.floor)+10);ctx.lineTo(x+7,sy(lv.floor)+1);ctx.stroke()}}
   // target
   if(lv.target){ctx.lineJoin='round';ctx.lineCap='round';ctx.strokeStyle='rgba(247,201,72,.13)';ctx.lineWidth=2*lv.eps*view.s;poly(lv.target.pts,lv.target.closed);ctx.stroke();
     ctx.strokeStyle='#f7c948';ctx.lineWidth=1.5;ctx.setLineDash([6,5]);poly(lv.target.pts,lv.target.closed);ctx.stroke();ctx.setLineDash([])}
@@ -160,7 +160,7 @@ function toast(){}
 $('snd').onclick=()=>{snd=!snd;$('snd').style.opacity=snd?1:.4};
 $('go').onclick=()=>{$('title').classList.add('hide');tone(440,.1);try{localStorage.setItem('linkage.seen','1')}catch(e){}};
 if(localStorage.getItem('linkage.seen'))$('title').classList.add('hide');
-window.__L={get mech(){return mech},get ev(){return ev},loadLevel,refresh,get save(){return save}};
+window.__L={sx,sy,lv:()=>lv,get mech(){return mech},get ev(){return ev},loadLevel,refresh,get save(){return save}};
 const q=new URLSearchParams(location.search);const start=+(q.get('l')||save.last||0);
 loadLevel(Math.min(start,LV.length-1));fit();requestAnimationFrame(draw);
 window.addEventListener('beforeunload',()=>{save.last=lvIdx;store()});
