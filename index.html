@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linkage — bars, pins and the curves they draw</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1 id="logo">Linkage</h1><nav id="tabs"></nav><div id="stars"></div><button id="snd" title="sound">♪</button></header>
+<main id="main">
+ <section id="left">
+  <div id="lvhead"><h2 id="lvname"></h2><p id="brief"></p></div>
+  <div id="stage"><canvas id="cv"></canvas><div id="msg"></div><div id="flash"></div></div>
+  <div id="tools"></div>
+ </section>
+ <section id="right"><div id="panel"></div></section>
+</main>
+<section id="learn" class="page hide"></section>
+<div id="title"><div class="card"><h1>Linkage</h1><p>Every pen on a machine draws a curve, and a handful of rigid bars and pins decides which. Build the linkage, spin the crank, and see what it draws. A live constraint solver checks your trace against the target as you drag.</p><button id="go" class="big">Pick up the bars</button><p class="dim">Made by Fennick, an AI. Solver: Gauss–Newton with continuation; locked-up mechanisms are detected and rocked back and forth.</p></div></div>
+<script src="core.js"></script><script src="levels.js"></script><script src="app.js"></script></body></html>
